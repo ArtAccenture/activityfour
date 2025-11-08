@@ -17,9 +17,27 @@ function (Controller, MessageToast) {
 
         // ✅ Add to Cart Button
         onAddItem: function () {
-            var oTextBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
-            var sMsg = oTextBundle.getText("addButtonMsg");
-            this.fnDisplayMsg(sMsg);
+            // var oTextBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
+            // var sMsg = oTextBundle.getText("addButtonMsg");
+            // this.fnDisplayMsg(sMsg);
+                        // create dialog lazily
+                if (!this.oDialog) {
+                    // By using loadFragment, we are adding the fragment as a dependent to the View
+                    // By doing so, we can use the functions inside the view's controller
+                    this.oDialog = this.loadFragment({
+                        name: "com.training.exer4ursal.fragment.ProductDialog"
+                    });
+                 
+                }
+                this.oDialog.then(function(oDialog) {
+                    oDialog.open();
+                });
+           
+               
+            },
+            onCloseDialog: function (){
+                this.getView().byId("idProductDialog").close();
+            
         },
 
         fnDisplayMsg: function (sMsg) {
@@ -56,20 +74,44 @@ function (Controller, MessageToast) {
         },
 
         // ✅ Check Out button logic
-        onPressCheckout: function () {
-            var oInputFNameValue = this.getView().byId("idInpFName").getValue();
-            var oInputLNameValue = this.getView().byId("idInpLName").getValue();
+        // onPressCheckout: function () {
+            // var oInputFNameValue = this.getView().byId("idInpFName").getValue();
+            // var oInputLNameValue = this.getView().byId("idInpLName").getValue();
 
-            var oTextBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
+            // var oTextBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 
-            // Check if both fields are blank
-            if (oInputFNameValue === "" || oInputLNameValue === "") {
-                var sMsg = oTextBundle.getText("requiredFieldsMsg");
-                MessageToast.show(sMsg);
-            } else {
-                MessageToast.show("Checkout successful!");
-            }
-        }
+            // // Check if both fields are blank
+            // if (oInputFNameValue === "" || oInputLNameValue === "") {
+            //     var sMsg = oTextBundle.getText("requiredFieldsMsg");
+            //     MessageToast.show(sMsg);
+            // } else {
+            //     MessageToast.show("Checkout successful!");
+            // }
+         onPressCheckout: function () {
+                var oInputFName = this.getView().byId("idInpFName");
+                var oInputLName = this.getView().byId("idInpLName");
+                var oInputFNameValue = oInputFName.getValue();
+                var oInputLNameValue = oInputLName.getValue();
+                var oRouter = this.getOwnerComponent().getRouter();
+ 
+                // Check if first name and last name is blank
+                if (oInputFNameValue === "" || oInputLNameValue === ""){
+                   
+// set value state to Error
+                    oInputFName.setValueState("Error");
+                    oInputLName.setValueState("Error");
+                } else {
+                    oInputFName.setValueState("None");
+                    oInputLName.setValueState("None");
+ 
+                    //Navigate to review page passing first
+                    oRouter.navTo("RouteReviewPage", {
+                        firstName: oInputFNameValue
+                    });
+ 
+                }
+            },
+        
 
     });
 });
