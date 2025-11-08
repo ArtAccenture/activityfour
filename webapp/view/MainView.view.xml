@@ -53,8 +53,11 @@
                 </f:content>
             </f:SimpleForm>
 
+            <core:Fragment fragmentName="com.training.exer4ursal.fragment.ShoppingCart" type="XML" />
+ 
+
             <!-- 🛒 Shopping Cart Table -->
-            <Table id="idTableSCart" inset="false">
+            <!-- <Table id="idTableSCart" inset="false">
                 <headerToolbar>
                     <OverflowToolbar id="idOFT">
                         <content>
@@ -98,7 +101,7 @@
                             </cells>
                         </ColumnListItem>
                     </items>
-            </Table>
+            </Table> -->
         </VBox>
 
         <!-- ✅ Floating Footer -->
